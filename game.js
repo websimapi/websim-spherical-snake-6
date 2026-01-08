@@ -304,11 +304,11 @@ export class Game {
                 gameOverEl.classList.add('visible');
             });
 
-            // Re-enable buttons after fade-in completes
+            // Re-enable buttons shortly after fade-in starts
             setTimeout(() => {
                 if (restartBtn) restartBtn.disabled = false;
                 if (replayBtn) replayBtn.disabled = false;
-            }, 1500);
+            }, 700);
         }
         this.isPlaying = false;
     }

@@ -175,9 +175,9 @@ body, html {
 
 #game-over.visible {
     opacity: 1;
-    /* Delay pointer-events until opacity transition is done */
+    /* Delay pointer-events slightly to prevent misclicks, but faster than full fade */
     pointer-events: auto;
-    transition: opacity 1.5s ease, pointer-events 0s linear 1.5s;
+    transition: opacity 1.5s ease, pointer-events 0s linear 0.7s;
 }
 
 #game-over button {
@@ -196,10 +196,10 @@ body, html {
 }
 
 #game-over button:disabled {
-    opacity: 0.5;
+    opacity: 1;
     cursor: default;
     transform: none;
-    filter: grayscale(0.5);
+    filter: none;
 }
 
 #replay-container {
