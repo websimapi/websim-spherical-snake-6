@@ -290,12 +290,25 @@ export class Game {
         this.recorder.update(100, () => this.getSnapshot()); 
         
         const gameOverEl = document.getElementById('game-over');
+        const restartBtn = document.getElementById('btn-restart');
+        const replayBtn = document.getElementById('btn-replay');
+
+        // Disable buttons initially to prevent misclicks
+        if (restartBtn) restartBtn.disabled = true;
+        if (replayBtn) replayBtn.disabled = true;
+
         if (gameOverEl) {
             gameOverEl.classList.remove('hidden');
             // Allow display: none to clear before starting transition
             requestAnimationFrame(() => {
                 gameOverEl.classList.add('visible');
             });
+
+            // Re-enable buttons after fade-in completes
+            setTimeout(() => {
+                if (restartBtn) restartBtn.disabled = false;
+                if (replayBtn) replayBtn.disabled = false;
+            }, 1500);
         }
         this.isPlaying = false;
     }

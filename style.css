@@ -195,6 +195,13 @@ body, html {
     transform: scale(0.95);
 }
 
+#game-over button:disabled {
+    opacity: 0.5;
+    cursor: default;
+    transform: none;
+    filter: grayscale(0.5);
+}
+
 #replay-container {
     position: absolute;
     top: 0;
